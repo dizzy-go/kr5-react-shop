@@ -62,10 +62,10 @@ export default function App() {
         <Suspense fallback={<CatalogState request={{ loading: true }} />}>
           <Routes>
             <Route path="/" element={<HomePage catalog={catalog} {...productActions} />} />
-            <Route path="/catalog" element={<CatalogPage catalog={catalog} {...productActions} />} />
+            <Route path="/catalog" element={<CatalogPage key="catalog" catalog={catalog} {...productActions} />} />
             <Route path="/catalog/:productId" element={<ProductPage {...productActions} />} />
-            <Route path="/category/:categoryId" element={<CatalogPage catalog={catalog} {...productActions} />} />
-            <Route path="/favorites" element={<CatalogPage catalog={catalog} onlyFavorites {...productActions} />} />
+            <Route path="/category/:categoryId" element={<CatalogPage key={pathname} catalog={catalog} {...productActions} />} />
+            <Route path="/favorites" element={<CatalogPage key="favorites" catalog={catalog} onlyFavorites {...productActions} />} />
             <Route path="/cart" element={<CartPage catalog={catalog} cart={cart} setCart={setCart} summary={summary} />} />
             <Route path="/order" element={<OrderPage catalog={catalog} products={products} cart={cart} summary={summary} />} />
             <Route path="*" element={<NotFoundPage />} />
